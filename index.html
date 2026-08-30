@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MorpheLabs — Competitor Intelligence & Strategic Innovation Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --sidebar-bg: #0c1220;
+      --card-bg: rgba(17, 24, 39, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary: #6366f1;
+      --primary-glow: rgba(99, 102, 241, 0.35);
+      --accent-cyan: #06b6d4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      background-image: 
+        radial-gradient(circle at 80% 10%, rgba(99, 102, 241, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 10% 90%, rgba(6, 182, 212, 0.1) 0%, transparent 40%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--card-border);
+      background: rgba(12, 18, 32, 0.8);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      flex: 1;
+      min-height: calc(100vh - 85px);
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--card-border);
+      padding: 20px 16px;
+      overflow-y: auto;
+      height: calc(100vh - 85px);
+      position: sticky;
+      top: 85px;
+    }
+
+    .nav-section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      font-weight: 700;
+      padding: 12px 12px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      font-weight: 600;
+    }
+
+    .nav-item-badge {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-dim);
+    }
+
+    .nav-item.active .nav-item-badge {
+      background: rgba(99, 102, 241, 0.25);
+      color: #c7d2fe;
+    }
+
+    /* Main Content Area */
+    .main-view {
+      padding: 32px 40px 60px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .project-header {
+      margin-bottom: 28px;
+    }
+
+    .project-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .project-tagline {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    /* Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .dossier-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    .card-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Competitor Links & Comparison */
+    .competitor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+
+    .competitor-pill:hover {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .link-ext {
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+    }
+
+    /* Feature Lists */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .check-positive::before {
+      content: '✓';
+      color: var(--emerald);
+      font-weight: bold;
+    }
+
+    .check-gap::before {
+      content: '⚠️';
+      font-size: 0.85rem;
+    }
+
+    .check-innovate::before {
+      content: '🚀';
+      font-size: 0.85rem;
+    }
+
+    /* Pricing Tables */
+    .pricing-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .pricing-matrix th {
+      text-align: left;
+      padding: 10px 14px;
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--card-border);
+      font-weight: 600;
+    }
+
+    .pricing-matrix td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #e2e8f0;
+    }
+
+    .pricing-morphe {
+      background: rgba(99, 102, 241, 0.08);
+      font-weight: 600;
+      color: #a5b4fc !important;
+    }
+
+    .badge-market {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-pk {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-intl {
+      background: rgba(6, 182, 212, 0.15);
+      color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    @media (max-width: 900px) {
+      .app-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">
+      <span>⚡ MorpheLabs Competitor Intelligence & Strategic Innovation Hub (80+ Modules)</span>
+    </div>
+    <div style="font-size: 0.85rem; color: var(--text-muted);">
+      Updated: August 2026 | Dual Market (Pakistan PKR & Global USD/EUR)
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Left Navigation Tabs -->
+    <div class="sidebar">
+      <div class="nav-section-title">Flagship CRM (80+ Modules)</div>
+      <div class="nav-item active" onclick="loadProject('crm-sales', this)">
+        <span>Sales & CRM Pipeline</span>
+        <span class="nav-item-badge">Core</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('crm-scraper', this)">
+        <span>Lead Scraper & Intel</span>
+        <span class="nav-item-badge">Radar</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('crm-email', this)">
+        <span>Email Campaigns & Rotator</span>
+        <span class="nav-item-badge">Comms</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('crm-meetings', this)">
+        <span>LiveKit Meetings & AI Notes</span>
+        <span class="nav-item-badge">Video</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('crm-lms', this)">
+        <span>LMS & Academy Hub</span>
+        <span class="nav-item-badge">Learning</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('crm-security', this)">
+        <span>Security Scanner & Audits</span>
+        <span class="nav-item-badge">SecOps</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('crm-invoices', this)">
+        <span>Invoices, Quotes & Retainers</span>
+        <span class="nav-item-badge">FinTech</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('crm-forms', this)">
+        <span>Web-to-Lead Forms & Schema</span>
+        <span class="nav-item-badge">Forms</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('crm-launch', this)">
+        <span>Product Launch Studio</span>
+        <span class="nav-item-badge">Marketing</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('crm-gamification', this)">
+        <span>Gamification & ID Generator</span>
+        <span class="nav-item-badge">Culture</span>
+      </div>
+
+      <div class="nav-section-title">Virtual Try-On & 3D AR</div>
+      <div class="nav-item" onclick="loadProject('tryon-studio', this)">
+        <span>Virtual Try-On Studio (B2B)</span>
+        <span class="nav-item-badge">Decart.ai</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('tryon-magic', this)">
+        <span>Try-On Magic (Multi-Industry)</span>
+        <span class="nav-item-badge">Art/Decor</span>
+      </div>
+
+      <div class="nav-section-title">Vertical SaaS Products</div>
+      <div class="nav-item" onclick="loadProject('store-lumiere', this)">
+        <span>Lumière Beauty Store</span>
+        <span class="nav-item-badge">Luxury</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('rest-kimmun', this)">
+        <span>Kim Mun Chinese (kimmun.pk)</span>
+        <span class="nav-item-badge">Live F&B</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('reit-platform', this)">
+        <span>REIT Property & Tokenization</span>
+        <span class="nav-item-badge">FinTech</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('cms-contentmaster', this)">
+        <span>Content-Master & Nexura</span>
+        <span class="nav-item-badge">1400+ Tpls</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('hr-hireflow', this)">
+        <span>HireFlow AI & Job Tools</span>
+        <span class="nav-item-badge">Recruitment</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('nail-art', this)">
+        <span>Perfection (Nail Art Salon)</span>
+        <span class="nav-item-badge">Beauty</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('omnivoice', this)">
+        <span>OmniVoice Contact Center</span>
+        <span class="nav-item-badge">Voice AI</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('openmontage', this)">
+        <span>OpenMontage Video Studio</span>
+        <span class="nav-item-badge">Remotion</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('viral-video', this)">
+        <span>Viral Video Machine</span>
+        <span class="nav-item-badge">Shorts AI</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('event-face', this)">
+        <span>Event Face Match Check-In</span>
+        <span class="nav-item-badge">Vision</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('agent-citadel', this)">
+        <span>Agent Citadel (Swarm Ops)</span>
+        <span class="nav-item-badge">Agents</span>
+      </div>
+      <div class="nav-item" onclick="loadProject('authelia-iam', this)">
+        <span>Authelia Zero-Trust SSO</span>
+        <span class="nav-item-badge">SecOps</span>
+      </div>
+    </div>
+
+    <!-- Right Dynamic Dossier View -->
+    <div class="main-view" id="dossierContainer">
+      <!-- Dynamic Project Content Loaded via JavaScript -->
+    </div>
+  </div>
+
+  <script>
+    const projectData = {
+      'crm-sales': {
+        title: 'Sales & CRM Pipeline (`SalesPipeline`)',
+        tagline: 'Consolidated B2B pipeline, commissions, revenue forecasting, and client vault without per-seat taxes.',
+        competitors: [
+          { name: 'Salesforce Sales Cloud', url: 'https://www.salesforce.com/products/sales-cloud/' },
+          { name: 'HubSpot Sales Hub', url: 'https://www.hubspot.com/products/sales' },
+          { name: 'Pipedrive', url: 'https://www.pipedrive.com/' },
+          { name: 'Zoho CRM', url: 'https://www.zoho.com/crm/' }
+        ],
+        ourEdge: [
+          'Zero per-seat licensing tax — bundled with lead scraping, email delivery, and video meetings.',
+          'Native rep commission calculations & capacity utilization tied to real logged hours.',
+          'Deep Jarvis AI context: AI auto-drafts followup emails based on meeting transcripts.'
+        ],
+        gaps: [
+          'Visual drag-and-drop workflow builder (rivaling HubSpot sequence builder).',
+          'Custom object and custom field builder schema editor.',
+          'Pre-built integrations marketplace (native Stripe/QuickBooks/Slack sync).'
+        ],
+        howToOutsmart: [
+          'Implement conversational AI deal updates: sales reps simply voice note Jarvis on WhatsApp to advance deal stages.',
+          'Embed autonomous deal risk scoring using win/loss probability analysis.',
+          'Provide one-click white-label client portals for live milestone tracking.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Salesforce Enterprise', cost: '$165 / user / mo', notes: 'Requires 1-yr commit + add-ons' },
+            { tool: 'HubSpot Sales Pro', cost: '$90 / seat / mo', notes: '5 seat minimum ($450/mo base)' },
+            { tool: 'MorpheLabs Jarvis CRM', cost: '$99 – $299 / company / mo', notes: 'Unlimited seats included' }
+          ],
+          pk: [
+            { tool: 'HubSpot / Salesforce (USD)', cost: 'PKR 125,000 – 250,000 / mo', notes: 'FX exposure & credit card issues' },
+            { tool: 'Zoho CRM Standard', cost: 'PKR 4,500 / seat / mo', notes: 'Limited local integrations' },
+            { tool: 'MorpheLabs Pakistan Plan', cost: 'PKR 25,000 – 60,000 / mo', notes: 'Full localized support + JazzCash/1Link' }
+          ]
+        }
+      },
+
+      'crm-scraper': {
+        title: 'Lead Scraper Radar & Intel Engine',
+        tagline: 'Self-hosted unlimited business lead extraction across 6 search radars with real-time MX deliverability verification.',
+        competitors: [
+          { name: 'Apollo.io', url: 'https://www.apollo.io/' },
+          { name: 'ZoomInfo', url: 'https://www.zoominfo.com/' },
+          { name: 'Lusha', url: 'https://www.lusha.com/' },
+          { name: 'Hunter.io', url: 'https://hunter.io/' },
+          { name: 'PhantomBuster', url: 'https://phantombuster.com/' }
+        ],
+        ourEdge: [
+          'Zero per-credit charge: Scrape unlimited Google/Azure Maps and B2B directories.',
+          'Built-in rotating proxy pool with auto failover & GitHub harvested proxies.',
+          'Integrated DNS MX deliverability verifier and E.164 phone sanitizer.',
+          'Direct automatic export to CRM email marketing pipelines.'
+        ],
+        gaps: [
+          'Verified mobile/cell phone number coverage database.',
+          'LinkedIn individual employee hierarchy & organizational charts.',
+          'B2B buyer intent search signals (Bombora-style).'
+        ],
+        howToOutsmart: [
+          'Add AI-driven autonomous website analyzer (extracting CMS, tech stack, and pain points before the first email).',
+          'Provide automatic personalized cold email opener generation tailored to each scraped lead.',
+          'Offer local Pakistan & Middle East business directory specialty crawlers.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Apollo.io Professional', cost: '$79 / user / mo', notes: 'Capped at export credits' },
+            { tool: 'ZoomInfo Enterprise', cost: '$15,000 – $35,000 / yr', notes: 'Strict annual lock-in' },
+            { tool: 'MorpheLabs Scraper Radar', cost: 'Included in CRM ($149/mo)', notes: 'Unlimited search queries' }
+          ],
+          pk: [
+            { tool: 'Apollo.io Pro', cost: 'PKR 22,000 / user / mo', notes: 'Requires USD international card' },
+            { tool: 'Local Scraping Agencies', cost: 'PKR 30,000 – 80,000 / list', notes: 'Static, often outdated CSVs' },
+            { tool: 'MorpheLabs Scraper PK', cost: 'PKR 15,000 / mo standalone', notes: 'Live real-time fresh queries' }
+          ]
+        }
+      },
+
+      'crm-email': {
+        title: 'Email Campaigns & Provider Rotator',
+        tagline: 'Multi-provider cold email and newsletter engine with automatic reputation rotation.',
+        competitors: [
+          { name: 'Klaviyo', url: 'https://www.klaviyo.com/' },
+          { name: 'Mailchimp', url: 'https://mailchimp.com/' },
+          { name: 'Brevo (Sendinblue)', url: 'https://www.brevo.com/' },
+          { name: 'Instantly.ai', url: 'https://instantly.ai/' },
+          { name: 'Lemlist', url: 'https://www.lemlist.com/' }
+        ],
+        ourEdge: [
+          'Multi-provider rotation (Brevo, Resend, Mailjet, MailerSend) in one unified queue.',
+          'Saves hundreds in monthly SaaS fees by utilizing free tier pools across providers.',
+          'Direct integration with CRM contacts, meeting followups, and scraped leads.'
+        ],
+        gaps: [
+          'Full visual drag-and-drop block newsletter editor (GrapesJS/Unlayer).',
+          'Automated behavioral branching drip flows (abandoned cart, tag-based triggers).',
+          'Automated email inbox warmup network (like Instantly warmup).'
+        ],
+        howToOutsmart: [
+          'Embed AI dynamic email personalization that customizes every single sentence based on the recipient\'s website analysis.',
+          'Implement multi-inbox rotation with automated DMARC/DKIM/SPF DNS health checkers.',
+          'Combine cold outreach with multi-channel WhatsApp nudges.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Klaviyo (10k contacts)', cost: '$150 – $225 / mo', notes: 'Scales steeply with list size' },
+            { tool: 'Instantly.ai Hypergrowth', cost: '$97 / mo', notes: 'Cold email only' },
+            { tool: 'MorpheLabs Campaign Engine', cost: 'Included in CRM ($99 – $199/mo)', notes: 'Multi-provider routing' }
+          ],
+          pk: [
+            { tool: 'Mailchimp / Klaviyo', cost: 'PKR 45,000 – 70,000 / mo', notes: 'High price for local SMEs' },
+            { tool: 'MorpheLabs Email Suite', cost: 'PKR 12,000 – 25,000 / mo', notes: 'Unlimited contacts + local support' }
+          ]
+        }
+      },
+
+      'crm-meetings': {
+        title: 'LiveKit SFU Meetings & Groq AI Notes',
+        tagline: 'Self-hosted WebRTC meeting platform with automated AI Whisper transcription and action-item generation.',
+        competitors: [
+          { name: 'Zoom Workplace', url: 'https://zoom.us/' },
+          { name: 'Google Meet / Workspace', url: 'https://workspace.google.com/products/meet/' },
+          { name: 'Otter.ai', url: 'https://otter.ai/' },
+          { name: 'Fireflies.ai', url: 'https://fireflies.ai/' },
+          { name: 'Fathom AI', url: 'https://fathom.video/' }
+        ],
+        ourEdge: [
+          'Self-hosted LiveKit SFU on VPS: Zero per-host monthly fees and complete data privacy.',
+          'Groq Whisper lightning-fast transcription with automatic CRM task and deal note creation.',
+          'No external bot needed to join calls (native server-side audio recording).'
+        ],
+        gaps: [
+          'PSTN telephone dial-in numbers.',
+          'High participant scaling beyond 75+ active video streams.',
+          'Virtual background neural segmentation.'
+        ],
+        howToOutsmart: [
+          'Real-time live AI Copilot: Whisper streams live speech to Gemini 2.0 Flash to display objection-handling suggestions on the rep\'s screen in real time.',
+          'Automated post-meeting deal CRM field population.',
+          'Seamless integration with Calendly-style public appointment booking links.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Zoom Pro + Fireflies AI', cost: '$16 + $18 = $34 / user / mo', notes: '$340/mo for 10 reps' },
+            { tool: 'Otter.ai Business', cost: '$20 / user / mo', notes: 'Transcription only' },
+            { tool: 'MorpheLabs Meetings', cost: 'Included in CRM ($149/mo)', notes: 'Unlimited rooms & transcription' }
+          ],
+          pk: [
+            { tool: 'Zoom + Otter Subscriptions', cost: 'PKR 9,500 / user / mo', notes: 'PKR 95,000/mo for 10-person agency' },
+            { tool: 'MorpheLabs Meeting Suite', cost: 'PKR 18,000 / mo company-wide', notes: 'Hosted locally on dedicated VPS' }
+          ]
+        }
+      },
+
+      'crm-lms': {
+        title: 'LMS Academy & Corporate Training',
+        tagline: 'AI-assisted course generation, quizzes, certificates, and student progress tracking.',
+        competitors: [
+          { name: 'TalentLMS', url: 'https://www.talentlms.com/' },
+          { name: 'Docebo', url: 'https://www.docebo.com/' },
+          { name: 'Teachable', url: 'https://teachable.com/' },
+          { name: 'Thinkific', url: 'https://www.thinkific.com/' }
+        ],
+        ourEdge: [
+          'Bundled with company HR, intern management, and knowledge base.',
+          'AI course curriculum and quiz generation from uploaded PDF docs.',
+          'Direct issuance of verified digital PDF certificates.'
+        ],
+        gaps: [
+          'SCORM / xAPI legacy package import.',
+          'Native mobile offline learning app.',
+          'Advanced video DRM watermarking.'
+        ],
+        howToOutsmart: [
+          'Interactive AI Tutor: Each course includes an embedded AI bot trained strictly on that specific course material to answer student questions 24/7.',
+          'Automated student code assessment sandbox for software development courses.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'TalentLMS Standard', cost: '$69 – $279 / mo', notes: 'Strict active user limits' },
+            { tool: 'Docebo Enterprise', cost: '$25,000+ / yr', notes: 'Enterprise only' },
+            { tool: 'MorpheLabs LMS', cost: 'Included in CRM ($99 – $199/mo)', notes: 'Unlimited courses & students' }
+          ],
+          pk: [
+            { tool: 'TalentLMS / Teachable', cost: 'PKR 25,000 – 80,000 / mo', notes: 'Payment via USD cards' },
+            { tool: 'MorpheLabs LMS PK', cost: 'PKR 10,000 – 20,000 / mo', notes: 'Custom domain + Urdu/English support' }
+          ]
+        }
+      },
+
+      'crm-security': {
+        title: 'Security Scanner & Vulnerability Audits',
+        tagline: 'Integrated Nuclei CVE scanner, SSL certificate diagnostics, and client-facing compliance reports.',
+        competitors: [
+          { name: 'Detectify', url: 'https://detectify.com/' },
+          { name: 'Intruder.io', url: 'https://www.intruder.io/' },
+          { name: 'Qualys', url: 'https://www.qualys.com/' },
+          { name: 'Probely', url: 'https://probely.com/' }
+        ],
+        ourEdge: [
+          'Self-hosted scanning engine without per-asset scanning pricing.',
+          'Instant white-label PDF audit reports ready to send as sales prospecting collateral.',
+          'Direct integration with Lead Scraper: Scrape leads → scan website vulnerabilities → pitch agency services!'
+        ],
+        gaps: [
+          'Authenticated application vulnerability scanning (behind login).',
+          'Automated Jira/Linear ticket synchronization for found CVEs.'
+        ],
+        howToOutsmart: [
+          'Automated "Pitch-Maker": Automatically scan a scraped lead\'s domain and auto-generate a customized security audit pitch deck showing their vulnerabilities.',
+          'Continuous scheduled monthly security report cards for retainer clients.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Detectify Core', cost: '$85 – $300 / asset / mo', notes: 'Expensive per domain' },
+            { tool: 'Intruder.io Essential', cost: '$196 / mo', notes: 'Limited targets' },
+            { tool: 'MorpheLabs Security Hub', cost: 'Included in CRM ($149/mo)', notes: 'Unlimited target scans' }
+          ],
+          pk: [
+            { tool: 'Detectify / Intruder', cost: 'PKR 55,000 – 90,000 / mo', notes: 'Prohibitive for small web agencies' },
+            { tool: 'MorpheLabs SecOps PK', cost: 'PKR 15,000 / mo', notes: 'Unlimited client audits' }
+          ]
+        }
+      },
+
+      'crm-invoices': {
+        title: 'Invoicing, Quotes & Retainer Billing',
+        tagline: 'Complete billing lifecycle, multi-currency quotations, and automated retainer subscriptions.',
+        competitors: [
+          { name: 'Stripe Billing', url: 'https://stripe.com/billing' },
+          { name: 'FreshBooks', url: 'https://www.freshbooks.com/' },
+          { name: 'PandaDoc', url: 'https://www.pandadoc.com/' },
+          { name: 'Chargebee', url: 'https://www.chargebee.com/' }
+        ],
+        ourEdge: [
+          'Native integration with CRM deal stages and client vault with zero billing transaction markup.',
+          'Branded PDF invoice generation with embedded QR payment links.',
+          'Automated client retainer renewal notifications and receipt tracking.'
+        ],
+        gaps: [
+          'Automated tax compliance recalculation across US/EU VAT rules (TaxJar-style).',
+          'Multi-party e-signature legal certificate generation.'
+        ],
+        howToOutsmart: [
+          'AI Quote-to-Contract generator: Voice prompt Jarvis "Create a $5k retainer proposal for client X" and AI instantly builds the quote, terms, and invoice link.',
+          'Direct integration with Pakistani 1Link, Raast, and local payment rails.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'FreshBooks + PandaDoc', cost: '$35 + $49 = $84 / user / mo', notes: 'Separate billing & quote software' },
+            { tool: 'Stripe Billing (0.5% - 0.8%)', cost: '0.7% volume fee', notes: 'Scales with high revenue' },
+            { tool: 'MorpheLabs FinTech Suite', cost: 'Included in CRM ($99 – $199/mo)', notes: 'Unlimited quotes & invoices' }
+          ],
+          pk: [
+            { tool: 'FreshBooks / QuickBooks', cost: 'PKR 12,000 – 25,000 / mo', notes: 'Lacks local Raast/JazzCash' },
+            { tool: 'MorpheLabs Billing PK', cost: 'PKR 8,000 / mo', notes: 'Full local currency & bank transfer tracking' }
+          ]
+        }
+      },
+
+      'crm-forms': {
+        title: 'Web-to-Lead Forms & Dynamic Custom Fields',
+        tagline: 'No-code embeddable lead capture forms and dynamic entity schema builder.',
+        competitors: [
+          { name: 'Typeform', url: 'https://www.typeform.com/' },
+          { name: 'Jotform', url: 'https://www.jotform.com/' },
+          { name: 'HubSpot Form Builder', url: 'https://www.hubspot.com/products/marketing/forms' }
+        ],
+        ourEdge: [
+          'Zero form submission limits or per-response fees.',
+          'Direct auto-injection into CRM deal pipelines and auto-assignment to sales reps.',
+          'Integrated honeypot spam protection and custom webhook triggers.'
+        ],
+        gaps: [
+          'Multi-page conversational one-question-at-a-time transition animations (Typeform style).',
+          'Conditional logic field branching rules.'
+        ],
+        howToOutsmart: [
+          'Instant AI form generator from website URL: Scrape any website and auto-generate matching branded contact forms.',
+          'Real-time WhatsApp notification to sales reps the exact second a form is submitted.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Typeform Plus', cost: '$50 – $83 / mo', notes: 'Capped at 1,000 responses/mo' },
+            { tool: 'Jotform Gold', cost: '$99 / mo', notes: 'Storage & submission limits' },
+            { tool: 'MorpheLabs Forms', cost: 'Included in CRM ($99/mo)', notes: 'Unlimited forms & responses' }
+          ],
+          pk: [
+            { tool: 'Typeform / Jotform', cost: 'PKR 15,000 – 28,000 / mo', notes: 'High cost for simple lead forms' },
+            { tool: 'MorpheLabs Forms PK', cost: 'PKR 5,000 / mo standalone', notes: 'Unlimited capture + WhatsApp sync' }
+          ]
+        }
+      },
+
+      'crm-launch': {
+        title: 'Product Launch Studio & Changelog Hub',
+        tagline: 'Go-to-market release designer, change logs, and public product announcement hosting.',
+        competitors: [
+          { name: 'LaunchDarkly', url: 'https://launchdarkly.com/' },
+          { name: 'Beamer', url: 'https://www.getbeamer.com/' },
+          { name: 'Canny.io', url: 'https://canny.io/' },
+          { name: 'ProductHunt Hub', url: 'https://www.producthunt.com/' }
+        ],
+        ourEdge: [
+          'Integrated into CRM workspace: Publish launch pages and automatically email your prospect list.',
+          'Interactive launch preview with live responsive mockup viewports.',
+          'Direct team task and milestone checklist synchronization.'
+        ],
+        gaps: [
+          'Feature flag remote toggling SDK.',
+          'User upvoting and public roadmap kanban.'
+        ],
+        howToOutsmart: [
+          'AI Launch Copilot: Auto-generates ProductHunt copy, Twitter/X launch threads, LinkedIn articles, and email announcements from GitHub commit history in 1 click.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Beamer Pro + Canny', cost: '$99 + $79 = $178 / mo', notes: 'Two separate subscriptions' },
+            { tool: 'MorpheLabs Launch Studio', cost: 'Included in CRM ($99 – $199/mo)', notes: 'Unified launch + CRM sync' }
+          ],
+          pk: [
+            { tool: 'Beamer / Canny', cost: 'PKR 50,000 / mo', notes: 'Expensive for early-stage startups' },
+            { tool: 'MorpheLabs Launch PK', cost: 'PKR 10,000 / mo', notes: 'Complete startup launch suite' }
+          ]
+        }
+      },
+
+      'crm-gamification': {
+        title: 'Gamification & Employee ID Forge',
+        tagline: 'Staff achievement badges, contribution points, and vector QR employee ID card generator.',
+        competitors: [
+          { name: 'Bonusly', url: 'https://bonusly.com/' },
+          { name: 'Kudos', url: 'https://www.kudos.com/' },
+          { name: 'Badgecraft', url: 'https://www.badgecraft.eu/' }
+        ],
+        ourEdge: [
+          'Native integration with intern management and attendance check-in streaks.',
+          'Generates high-resolution printable ID cards with dynamic QR verification URLs.',
+          'Gamified contribution scoring tied to actual tasks completed in CRM.'
+        ],
+        gaps: [
+          'Physical gift card rewards catalog integration (Amazon/Starbucks rewards).'
+        ],
+        howToOutsmart: [
+          'Tie gamification points directly to sales commissions and performance appraisal scorecards.',
+          'Public digital credentials verification portal hosted on morphelabs.org/verify.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Bonusly Pro', cost: '$5 / user / mo', notes: '$375/mo for 75-person team' },
+            { tool: 'MorpheLabs Gamification', cost: 'Included in CRM ($99 – $149/mo)', notes: 'Unlimited staff & interns' }
+          ],
+          pk: [
+            { tool: 'Bonusly / Kudos', cost: 'PKR 100,000+ / mo for 75 team members', notes: 'Unfeasible for training cohorts' },
+            { tool: 'MorpheLabs Culture PK', cost: 'PKR 15,000 / mo flat', notes: 'Full team credentials & rewards' }
+          ]
+        }
+      },
+
+      'tryon-studio': {
+        title: 'Virtual Try-On Studio (B2B SaaS)',
+        tagline: 'Embeddable AI virtual try-on widget for Shopify, WooCommerce, and Webflow with Decart.ai & Fal.ai CatVTON.',
+        competitors: [
+          { name: 'Wanna (Farfetch)', url: 'https://wanna.fashion/' },
+          { name: 'Reactive Reality (PICTOFiT)', url: 'https://www.reactivereality.com/' },
+          { name: '3DLook', url: 'https://3dlook.ai/' },
+          { name: 'Zeekit (Walmart)', url: 'https://corporate.walmart.com/news/2021/05/13/walmart-announces-plans-to-acquire-zeekit' },
+          { name: 'Kivisense', url: 'https://www.kivisense.com/' }
+        ],
+        ourEdge: [
+          'Multi-modal AR: Body clothes, eyewear (FaceMesh), jewelry/watches (HandPose), and furniture placement.',
+          'Shadow DOM lightweight embeddable script (zero CSS conflicts on merchant stores).',
+          'Integrated Decart.ai real-time neural streaming and Fal.ai CatVTON synthesis.'
+        ],
+        gaps: [
+          'Automatic 3D avatar photogrammetry reconstruction from video.',
+          'Direct 1-click Shopify App Store published listing.'
+        ],
+        howToOutsmart: [
+          'Dual Top + Bottom full outfit coordination with size recommendation quiz.',
+          'Social comparison share links with instant discount coupon generation.',
+          'Offline in-store Smart Mirror kiosk mode for physical retail shops.'
+        ],
+        pricing: {
+          intl: [
+            { tool: '3DLook / Wannaby', cost: '$500 – $2,500 / mo', notes: 'High enterprise barrier' },
+            { tool: 'Kivisense AR', cost: '$299 – $999 / mo', notes: 'Per-view billing' },
+            { tool: 'MorpheLabs Try-On Studio', cost: '$149 – $499 / mo', notes: 'Tiered by catalog size + API' }
+          ],
+          pk: [
+            { tool: 'International AR Plugins', cost: 'PKR 85,000 – 300,000 / mo', notes: 'High return rates continue' },
+            { tool: 'MorpheLabs Try-On PK', cost: 'PKR 25,000 – 60,000 / mo', notes: 'Affordable for Pakistani fashion brands' }
+          ]
+        }
+      },
+
+      'tryon-magic': {
+        title: 'Try-On Magic (Multi-Industry Visualizer)',
+        tagline: 'Universal canvas & neural synthesis engine for wall paintings, furniture, and apparel on static photo uploads.',
+        competitors: [
+          { name: 'Houzz 3D View in Room', url: 'https://www.houzz.com/' },
+          { name: 'IKEA Kreativ', url: 'https://www.ikea.com/us/en/home-design/' },
+          { name: 'Art.com Visualizer', url: 'https://www.art.com/' },
+          { name: 'IDM-VTON / CatVTON OpenSource', url: 'https://github.com/yisol/IDM-VTON' }
+        ],
+        ourEdge: [
+          'Multi-industry flexibility: Wall Art, Furniture, T-Shirts, Pants, and Suits in one single application.',
+          'High-fidelity canvas drop shadows, beveled gallery frames, glass glares, and floor contact ambient occlusion.',
+          'Client-side zero-latency composition + cloud AI API support.'
+        ],
+        gaps: [
+          'Automatic room wall depth segmentation using Depth-Anything-V2 / SAM.',
+          'Physics-based fabric draping simulation.'
+        ],
+        howToOutsmart: [
+          'Upload any wall image and automatically detect empty wall spaces for art recommendations.',
+          'Instant "Shop the Look" multi-item bundle checkout directly from the visualizer.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Houzz Pro / Custom AR', cost: '$400 – $1,200 / mo', notes: 'Single vertical lock-in' },
+            { tool: 'MorpheLabs Try-On Magic', cost: '$99 – $299 / mo', notes: 'Cross-industry enabled' }
+          ],
+          pk: [
+            { tool: 'Pakistani Art & Furniture SaaS', cost: 'Non-existent locally', notes: 'Huge greenfield opportunity' },
+            { tool: 'MorpheLabs Magic PK', cost: 'PKR 15,000 – 35,000 / mo', notes: 'Ideal for local furniture & art brands' }
+          ]
+        }
+      },
+
+      'store-lumiere': {
+        title: 'Lumière Beauty Store (`EcommerceStore - Fatima`)',
+        tagline: 'Luxury skincare e-commerce platform with AI Beauty Advisor (Claude 3.5 Sonnet) & diagnostic quiz.',
+        competitors: [
+          { name: 'Shopify Plus (Custom Theme)', url: 'https://www.shopify.com/plus' },
+          { name: 'Proven Skincare AI Quiz', url: 'https://www.provenskincare.com/' },
+          { name: 'Sephora Virtual Artist', url: 'https://www.sephora.com/' }
+        ],
+        ourEdge: [
+          'Native AI beauty advisor with full product catalog contextual awareness.',
+          'Interactive skin quiz mapping ingredients to personal skin concerns.',
+          'Built-in loyalty rewards and points system.'
+        ],
+        gaps: [
+          'Live payment gateway integration (Stripe / JazzCash / EasyPaisa).',
+          'AR virtual lipstick & foundation skin shade live camera matching.'
+        ],
+        howToOutsmart: [
+          'Integrate camera skin analysis: Users take a selfie, Gemini AI analyzes hydration, redness, and acne, and automatically builds a custom skincare routine.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Shopify Plus + AI Plugins', cost: '$2,000 / mo + $300 apps', notes: 'High startup barrier' },
+            { tool: 'MorpheLabs Luxury Storefront', cost: '$499 / one-time or $99/mo', notes: 'Full turnkey code ownership' }
+          ],
+          pk: [
+            { tool: 'Custom Agency Build', cost: 'PKR 500,000 – 1,200,000', notes: 'Often buggy with no AI' },
+            { tool: 'MorpheLabs Beauty Package', cost: 'PKR 80,000 – 150,000', notes: 'Turnkey AI ready with 40+ products' }
+          ]
+        }
+      },
+
+      'rest-kimmun': {
+        title: 'Kim Mun Chinese Restaurant Management Platform',
+        tagline: 'Multi-branch ordering, live rider GPS tracking, and WhatsApp table reservations (kimmun.pk).',
+        competitors: [
+          { name: 'Toast POS', url: 'https://pos.toasttab.com/' },
+          { name: 'Olo Digital Ordering', url: 'https://www.olo.com/' },
+          { name: 'Foodics', url: 'https://www.foodics.com/' },
+          { name: 'Blink Co (Pakistan/MENA)', url: 'https://blinkco.io/' }
+        ],
+        ourEdge: [
+          'Live and proven across 6 physical branches in Pakistan.',
+          'Live OpenStreetMap GPS rider tracking without expensive Google Maps fees.',
+          'Twilio WhatsApp automated confirmations and kitchen display notifications.'
+        ],
+        gaps: [
+          'Direct integration with local Pakistani fiscalized POS printers (FBR POS integration).',
+          'Inventory batch ingredient recipe tracking.'
+        ],
+        howToOutsmart: [
+          'Voice AI telephone order taking: AI answers the phone, takes the order in natural Urdu/English, and inserts it directly into the kitchen display system.',
+          'Automated WhatsApp loyalty re-order broadcasts based on customer ordering frequency.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Toast / Olo Platform', cost: '$200 – $600 / branch / mo', notes: '+ 1.5% - 3.5% transaction fee' },
+            { tool: 'MorpheLabs Restaurant SaaS', cost: '$99 / branch / mo', notes: 'Zero transaction cut' }
+          ],
+          pk: [
+            { tool: 'Blink Co', cost: 'PKR 15,000 – 30,000 / branch + % cut', notes: 'Monthly SaaS + per-order cut' },
+            { tool: 'Foodpanda / Careem', cost: '25% – 35% commission per order', notes: 'Destroys restaurant profit margin' },
+            { tool: 'MorpheLabs Restaurant PK', cost: 'PKR 12,000 / branch / mo flat', notes: '0% commission, keep 100% profits' }
+          ]
+        }
+      },
+
+      'reit-platform': {
+        title: 'REIT Property & Fractional Tokenization System',
+        tagline: 'Real Estate Investment Trust management, KYC verification, and smart contract dividend distribution.',
+        competitors: [
+          { name: 'RealT', url: 'https://realt.co/' },
+          { name: 'Fundrise', url: 'https://fundrise.com/' },
+          { name: 'Yieldstreet', url: 'https://www.yieldstreet.com/' }
+        ],
+        ourEdge: [
+          'Hybrid Web2/Web3 architecture: PostgreSQL speed + Solidity transparency.',
+          'Automated KYC/AML compliance queue and risk assessment engine.',
+          'Real-time WebSocket investment transaction feeds.'
+        ],
+        gaps: [
+          'Securities regulatory sandbox licensing approvals.',
+          'Automated bank ACH fiat on-ramps.'
+        ],
+        howToOutsmart: [
+          'AI Property Yield Predictor: Predicts 5-year rental yield and capital appreciation using historical neighborhood macro data.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Custom Institutional Build', cost: '$50,000 – $200,000', notes: 'Enterprise blockchain agency' },
+            { tool: 'MorpheLabs REIT Platform', cost: '$1,500 – $5,000 / mo', notes: 'Turnkey white-label platform' }
+          ],
+          pk: [
+            { tool: 'Local Fintech Systems', cost: 'PKR 3,000,000 – 10,000,000', notes: 'Custom enterprise software' },
+            { tool: 'MorpheLabs REIT PK', cost: 'PKR 250,000 / mo or revenue share', notes: 'Fully localized KYC/NADRA ready' }
+          ]
+        }
+      },
+
+      'cms-contentmaster': {
+        title: 'Content-Master & Nexura (Universal eCommerce CMS)',
+        tagline: '1,413+ pre-built industry store templates, Stripe checkout intent, and customer CRM.',
+        competitors: [
+          { name: 'Shopify', url: 'https://www.shopify.com/' },
+          { name: 'Webflow eCommerce', url: 'https://webflow.com/ecommerce' },
+          { name: 'WooCommerce', url: 'https://woocommerce.com/' }
+        ],
+        ourEdge: [
+          '1,413+ pre-built niche templates across 120 store families.',
+          'Integrated customer CRM, conversion tracking, and email workflows in a single codebase.',
+          'Stripe v15+ payment intent architecture ready to deploy.'
+        ],
+        gaps: [
+          'Third-party app developer ecosystem.',
+          'One-click shipping carrier label generation (FedEx/DHL/TCS).'
+        ],
+        howToOutsmart: [
+          'AI Store Builder: User types "I sell organic mango honey in Multan" and AI generates a fully seeded store with copy, pictures, pricing, and checkout in 45 seconds.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Shopify Advanced + Apps', cost: '$399 / mo + $150 plugins', notes: '+ 0.5% - 2% fee' },
+            { tool: 'MorpheLabs Content-Master', cost: '$49 – $149 / mo', notes: 'No app subscription fatigue' }
+          ],
+          pk: [
+            { tool: 'Shopify in Pakistan', cost: 'PKR 12,000 – 45,000 / mo + USD card fees', notes: 'Lack of local payment gateways' },
+            { tool: 'MorpheLabs Store PK', cost: 'PKR 3,500 – 9,000 / mo', notes: 'Direct JazzCash, EasyPaisa, & COD built-in' }
+          ]
+        }
+      },
+
+      'hr-hireflow': {
+        title: 'HireFlow AI & Job Tools Plus',
+        tagline: 'Recruitment intelligence, ATS resume parsing, AI mock interviews, and applicant tracking.',
+        competitors: [
+          { name: 'Workable', url: 'https://www.workable.com/' },
+          { name: 'Lever / Greenhouse', url: 'https://www.greenhouse.com/' },
+          { name: 'Teal HQ', url: 'https://www.tealhq.com/' },
+          { name: 'Huntr', url: 'https://huntr.co/' }
+        ],
+        ourEdge: [
+          'Dual-sided platform: Serves both HR hiring managers AND job seekers.',
+          'AI mock interview simulator with speech coaching feedback.',
+          'ATS resume keyword optimization and ATS compatibility scoring.'
+        ],
+        gaps: [
+          'Direct 1-click job board syndication (LinkedIn, Indeed, ZipRecruiter).',
+          'Automated background check integrations (Checkr).'
+        ],
+        howToOutsmart: [
+          'AI Recruiter Voice Screener: AI calls shortlisted candidates for a 5-minute pre-screening interview, transcribes their answers, and delivers a ranked leaderboard to HR.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Workable Standard', cost: '$299 / mo', notes: 'Per job posting limits' },
+            { tool: 'Teal HQ Pro (Consumer)', cost: '$29 / mo', notes: 'Single user job search' },
+            { tool: 'MorpheLabs HireFlow', cost: '$79 – $199 / mo', notes: 'Unlimited candidates & ATS tools' }
+          ],
+          pk: [
+            { tool: 'Rozee.pk Employer Packages', cost: 'PKR 35,000 – 120,000 / yr', notes: 'Outdated interface' },
+            { tool: 'MorpheLabs HireFlow PK', cost: 'PKR 8,000 – 20,000 / mo', notes: 'Modern AI recruitment & screening' }
+          ]
+        }
+      },
+
+      'nail-art': {
+        title: 'Perfection Reimagined (Nail Art Salon SaaS)',
+        tagline: 'Luxury nail art design studio, technician scheduling, and VIP client appointment management.',
+        competitors: [
+          { name: 'Fresha', url: 'https://www.fresha.com/' },
+          { name: 'Vagaro', url: 'https://sales.vagaro.com/' },
+          { name: 'Boulevard Salon Software', url: 'https://www.joinblvd.com/' }
+        ],
+        ourEdge: [
+          'Visual interactive nail art catalog with customizer modifiers before booking.',
+          'Zero percentage commission on in-salon transactions.',
+          'Automated WhatsApp booking confirmations and stylist chair allocation.'
+        ],
+        gaps: [
+          'Direct integration with salon hardware barcode retail inventory scanners.'
+        ],
+        howToOutsmart: [
+          'AR Hand Nail Try-On: Customers point phone camera at their hand and see realistic virtual nail art styles & colors rendered on their fingernails in real time.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Boulevard / Vagaro', cost: '$175 – $350 / mo + card fee', notes: 'High recurring cost' },
+            { tool: 'MorpheLabs Nail Salon SaaS', cost: '$79 / mo flat', notes: 'Zero processing commission' }
+          ],
+          pk: [
+            { tool: 'Custom Salon Management', cost: 'PKR 150,000 – 400,000 build', notes: 'No design preview' },
+            { tool: 'MorpheLabs Salon PK', cost: 'PKR 8,000 – 15,000 / mo', notes: 'Visual style selector + WhatsApp' }
+          ]
+        }
+      },
+
+      'omnivoice': {
+        title: 'OmniVoice AI Contact Center & Call Agent',
+        tagline: '220+ language conversational voice AI telephony for inbound support and outbound sales campaigns.',
+        competitors: [
+          { name: 'Retell AI', url: 'https://www.retellai.com/' },
+          { name: 'Bland.ai', url: 'https://www.bland.ai/' },
+          { name: 'Vapi.ai', url: 'https://vapi.ai/' },
+          { name: 'Dialpad AI', url: 'https://www.dialpad.com/' }
+        ],
+        ourEdge: [
+          'Direct integration with Jarvis CRM customer history and appointment calendars.',
+          'Real-time live call audio sentiment scoring and transcription.',
+          'Sub-800ms ultra-low latency conversational response time.'
+        ],
+        gaps: [
+          'Direct carrier telecommunications licensing in heavily regulated regions.'
+        ],
+        howToOutsmart: [
+          'Urdu/English bilingual code-switching AI agent optimized for emerging South Asian & Middle Eastern dialects.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Retell / Bland.ai', cost: '$0.09 – $0.15 / min + platform fee', notes: 'Usage based' },
+            { tool: 'MorpheLabs OmniVoice', cost: '$0.06 / min or $299/mo bundle', notes: 'Includes CRM sync' }
+          ],
+          pk: [
+            { tool: 'Traditional Call Center Rep', cost: 'PKR 60,000 – 90,000 / agent / mo', notes: 'Human shift constraints' },
+            { tool: 'MorpheLabs OmniVoice PK', cost: 'PKR 25,000 / mo base', notes: '24/7 infinite concurrent call capacity' }
+          ]
+        }
+      },
+
+      'openmontage': {
+        title: 'OpenMontage (Programmatic Video Editing Studio)',
+        tagline: 'Code-driven video rendering and auto-montage creation engine using Remotion and Python.',
+        competitors: [
+          { name: 'Remotion', url: 'https://www.remotion.dev/' },
+          { name: 'InVideo AI', url: 'https://invideo.io/' },
+          { name: 'Descript', url: 'https://www.descript.com/' },
+          { name: 'Runway Gen-3', url: 'https://runwayml.com/' }
+        ],
+        ourEdge: [
+          'Full-code and visual prompt gallery hybrid with Remotion React rendering.',
+          'Python GPU rendering pipeline capable of batch export for video marketing agencies.'
+        ],
+        gaps: [
+          'Cloud multi-node distributed rendering cluster UI.'
+        ],
+        howToOutsmart: [
+          'Turn-key E-commerce Video Ad generator: Scrape product page → auto-render 3 viral video ad variations with music and voiceover in 60 seconds.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'InVideo / Descript Pro', cost: '$30 – $60 / user / mo', notes: 'Strict monthly rendering quotas' },
+            { tool: 'MorpheLabs OpenMontage', cost: '$99 / mo or self-hosted license', notes: 'Unlimited local rendering' }
+          ],
+          pk: [
+            { tool: 'Video Agency Production', cost: 'PKR 25,000 – 60,000 / video', notes: 'Slow turnaround' },
+            { tool: 'MorpheLabs Video Studio PK', cost: 'PKR 12,000 / mo unlimited', notes: 'Batch render dozens daily' }
+          ]
+        }
+      },
+
+      'viral-video': {
+        title: 'Viral Video Machine (Shorts & Reels Generator)',
+        tagline: 'Automated AI short-form content generator with animated subtitles and viral hooks.',
+        competitors: [
+          { name: 'Opus Clip', url: 'https://www.opus.pro/' },
+          { name: 'Munch AI', url: 'https://www.getmunch.com/' },
+          { name: 'CapCut Pro', url: 'https://www.capcut.com/' }
+        ],
+        ourEdge: [
+          'Built-in viral hook analysis, dynamic Hormozi subtitle styles, and automatic B-roll injection.'
+        ],
+        gaps: [
+          'Direct auto-publishing API sync with TikTok and Instagram accounts.'
+        ],
+        howToOutsmart: [
+          'Podcast-to-10-Reels 1-click pipeline: Upload meeting recording or podcast → AI automatically finds the 10 most viral moments, crops to 9:16 vertical, and adds captions.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Opus Clip Pro', cost: '$29 – $59 / mo', notes: 'Capped at minutes' },
+            { tool: 'MorpheLabs Viral Video', cost: '$29 / mo or CRM bundled', notes: 'Unlimited clips' }
+          ],
+          pk: [
+            { tool: 'Opus Clip (USD)', cost: 'PKR 10,000 – 18,000 / mo', notes: 'Credit card limits' },
+            { tool: 'MorpheLabs Viral PK', cost: 'PKR 4,500 / mo', notes: 'Local payment support' }
+          ]
+        }
+      },
+
+      'event-face': {
+        title: 'Event Face Match (AI Access Control & VIP Check-In)',
+        tagline: 'Computer vision attendee facial recognition and security verification.',
+        competitors: [
+          { name: 'Zenus AI', url: 'https://zenus.ai/' },
+          { name: 'Trueface', url: 'https://trueface.ai/' },
+          { name: 'Clear Pass', url: 'https://www.clearme.com/' }
+        ],
+        ourEdge: [
+          'Sub-second on-premise facial feature matching without requiring high-cost specialized hardware.',
+          'Direct VIP arrival notification push to event organizers.'
+        ],
+        gaps: [
+          'Hardware turnstile relay triggers.'
+        ],
+        howToOutsmart: [
+          'Automated event photo tagging: Attendees upload 1 selfie, and AI instantly finds and downloads all photos taken of them by official event photographers.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Zenus Facial Check-in', cost: '$2,500 – $7,500 / event', notes: 'High event pricing' },
+            { tool: 'MorpheLabs Event Match', cost: '$499 / event license', notes: 'Hardware agnostic' }
+          ],
+          pk: [
+            { tool: 'Manual Usher Check-In', cost: 'PKR 50,000 / event', notes: 'Slow queues and fake badges' },
+            { tool: 'MorpheLabs Event PK', cost: 'PKR 45,000 / event', notes: 'Zero queue, VIP biometric access' }
+          ]
+        }
+      },
+
+      'agent-citadel': {
+        title: 'Agent Citadel (Multi-Agent Swarm Orchestrator)',
+        tagline: 'Enterprise multi-agent governance, MCP tool permission policies, and swarm collaboration.',
+        competitors: [
+          { name: 'LangGraph', url: 'https://www.langchain.com/langgraph' },
+          { name: 'CrewAI', url: 'https://www.crewai.com/' },
+          { name: 'Microsoft AutoGen', url: 'https://microsoft.github.io/autogen/' }
+        ],
+        ourEdge: [
+          'Visual swarm orchestration with real-time audit logging and token cost safety boundaries.',
+          'Pre-built MCP connectors for MorpheLabs CRM, databases, and servers.'
+        ],
+        gaps: [
+          'Autonomous visual flowchart debugger.'
+        ],
+        howToOutsmart: [
+          'Self-healing agents: When an agent encounters an API error, a supervisor agent automatically fixes the code/prompt and retries.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'LangSmith Enterprise', cost: '$500+ / mo', notes: 'Per-trace billing' },
+            { tool: 'MorpheLabs Agent Citadel', cost: '$199 / mo', notes: 'Unified agent governance' }
+          ],
+          pk: [
+            { tool: 'Enterprise AI Platforms', cost: 'PKR 150,000+ / mo', notes: 'Complex setup' },
+            { tool: 'MorpheLabs Citadel PK', cost: 'PKR 25,000 / mo', notes: 'Turnkey multi-agent studio' }
+          ]
+        }
+      },
+
+      'authelia-iam': {
+        title: 'Authelia Zero-Trust SSO & IAM Gateway',
+        tagline: 'Single sign-on, WebAuthn MFA, and reverse proxy access control for all MorpheLabs enterprise deployments.',
+        competitors: [
+          { name: 'Okta Workforce Identity', url: 'https://www.okta.com/' },
+          { name: 'Auth0 by Okta', url: 'https://auth0.com/' },
+          { name: 'Cloudflare Zero Trust', url: 'https://www.cloudflare.com/zero-trust/' }
+        ],
+        ourEdge: [
+          'Self-hosted Dockerized SSO protecting all subdomains with zero per-user identity licensing taxes.',
+          'Lightweight memory footprint with Redis session synchronization.'
+        ],
+        gaps: [
+          'Enterprise SCIM directory automatic user de-provisioning sync.'
+        ],
+        howToOutsmart: [
+          '1-Click deploy package for client on-premise VPS setups with automated SSL cert issuance.'
+        ],
+        pricing: {
+          intl: [
+            { tool: 'Okta Enterprise SSO', cost: '$6 – $15 / user / mo', notes: '$750/mo for 50 users' },
+            { tool: 'MorpheLabs Authelia Deploy', cost: 'Included in enterprise deployments', notes: 'Unlimited users' }
+          ],
+          pk: [
+            { tool: 'Okta in Pakistan', cost: 'PKR 120,000+ / mo', notes: 'Prohibitive per-seat cost' },
+            { tool: 'MorpheLabs Zero Trust PK', cost: 'PKR 15,000 / mo flat', notes: 'Unlimited logins & MFA' }
+          ]
+        }
+      }
+    };
+
+    function loadProject(key, element) {
+      if (element) {
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        element.classList.add('active');
+      }
+
+      const p = projectData[key];
+      if (!p) return;
+
+      const container = document.getElementById('dossierContainer');
+      container.innerHTML = `
+        <div class="project-header">
+          <div class="project-title">${p.title}</div>
+          <div class="project-tagline">${p.tagline}</div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Competitors & Incumbents -->
+          <div class="dossier-card">
+            <div class="card-heading">🎯 Incumbents & Direct Competitors</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+              Direct established market alternatives that MorpheLabs replaces or challenges:
+            </p>
+            <div style="margin-bottom: 16px;">
+              ${p.competitors.map(c => `
+                <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="competitor-pill">
+                  <span>${c.name}</span>
+                  <span class="link-ext">↗</span>
+                </a>
+              `).join('')}
+            </div>
+
+            <div class="card-heading" style="margin-top: 20px; font-size: 1rem;">🛡️ MorpheLabs Unfair Advantage</div>
+            <ul class="checklist">
+              ${p.ourEdge.map(e => `<li class="check-positive">${e}</li>`).join('')}
+            </ul>
+          </div>
+
+          <!-- Feature Gaps & Strategic Innovation -->
+          <div class="dossier-card">
+            <div class="card-heading">⚠️ Features We Don't Have (Gaps)</div>
+            <ul class="checklist" style="margin-bottom: 20px;">
+              ${p.gaps.map(g => `<li class="check-gap">${g}</li>`).join('')}
+            </ul>
+
+            <div class="card-heading" style="color: #38bdf8;">🚀 How to Outsmart & Make Outstanding</div>
+            <ul class="checklist">
+              ${p.howToOutsmart.map(h => `<li class="check-innovate">${h}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Pricing Comparison (Dual Market) -->
+        <div class="dossier-card">
+          <div class="card-heading">💰 Comprehensive Dual-Market Pricing Matrix</div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+            Comparing incumbent pricing vs MorpheLabs in both the International (USD) and Pakistan (PKR) domestic markets:
+          </p>
+
+          <div class="grid-2">
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                <strong style="font-size: 0.95rem;">🌐 International Market (USD / Global)</strong>
+                <span class="badge-market badge-intl">Global B2B</span>
+              </div>
+              <table class="pricing-matrix">
+                <thead>
+                  <tr>
+                    <th>Platform</th>
+                    <th>Price Point</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${p.pricing.intl.map(i => `
+                    <tr class="${i.tool.includes('MorpheLabs') ? 'pricing-morphe' : ''}">
+                      <td>${i.tool}</td>
+                      <td>${i.cost}</td>
+                      <td>${i.notes}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                <strong style="font-size: 0.95rem;">🇵🇰 Pakistan Domestic Market (PKR)</strong>
+                <span class="badge-market badge-pk">Emerging Market</span>
+              </div>
+              <table class="pricing-matrix">
+                <thead>
+                  <tr>
+                    <th>Platform</th>
+                    <th>Price Point</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${p.pricing.pk.map(k => `
+                    <tr class="${k.tool.includes('MorpheLabs') ? 'pricing-morphe' : ''}">
+                      <td>${k.tool}</td>
+                      <td>${k.cost}</td>
+                      <td>${k.notes}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Initialize with first tab
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProject('crm-sales');
+    });
+  </script>
+</body>
+</html>
